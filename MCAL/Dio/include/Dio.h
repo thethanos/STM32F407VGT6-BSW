@@ -4,7 +4,10 @@
 #include "Dio_PBcfg.h"
 
 #define DIO_READCHANNEL_SID             ((uint8)0x00)
-#define DIO_WRITECHANNEDL_SID           ((uint8)0x01)
+#define DIO_WRITECHANNEL_SID            ((uint8)0x01)
+#define DIO_READPORT_SID                ((uint8)0x02)
+#define DIO_WRITEPORT_SID               ((uint8)0x03)
+#define DIO_FLIPCHANNEL_SID             ((uint8)0x11)
 
 #define DIO_E_PARAM_INVALID_CHANNEL_ID  ((uint8)0x0A)
 #define DIO_E_PARAM_INVALID_PORT_ID     ((uint8)0x14)

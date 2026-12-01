@@ -5,7 +5,7 @@ file(GLOB MCAL_GENERATED_SOURCES CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE
 add_library(mcal_generated STATIC ${MCAL_GENERATED_SOURCES})
 target_include_directories(mcal_generated PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Generated/include)
 
-target_link_libraries(mcal_generated PUBLIC common)
+target_link_libraries(mcal_generated PUBLIC common PRIVATE stm32cubemx)
 
 add_library(mcal STATIC 
     Mcu/src/Mcu.c

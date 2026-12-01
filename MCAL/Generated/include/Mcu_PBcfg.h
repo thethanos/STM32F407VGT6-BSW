@@ -5,6 +5,9 @@
 
 typedef uint8 Mcu_ClockType;
 
+#define McuConf_McuClockSettingConfig_Clock_168MHz \
+    ((Mcu_ClockType)0U)
+
 typedef struct {
     uint8   McuClockSettingId;
     uint32  PllSource;
@@ -77,6 +80,15 @@ typedef enum {
 typedef uint8 Mcu_RamSectionType;
 
 typedef uint8 Mcu_ModeType;
+
+#define McuConf_McuModeSettingConfig_Sleep \
+    ((Mcu_ModeType)0U)
+
+#define McuConf_McuModeSettingConfig_Stop \
+    ((Mcu_ModeType)1U)
+
+#define McuConf_McuModeSettingConfig_Standby \
+    ((Mcu_ModeType)2U)
 
 typedef enum {
     MCU_RAMSTATE_INVALID    = 0x00,

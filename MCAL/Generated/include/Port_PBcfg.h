@@ -1,6 +1,7 @@
 #ifndef PORT_PB_CFG_H
 #define PORT_PB_CFG_H
 
+#include "Std_Types.h"
 
 typedef uint8 Port_PinType;
 typedef uint8 Port_PinModeType;
@@ -52,5 +53,7 @@ typedef struct {
     uint16                      NumberOfPortPins;
     const Port_PinConfigType*   Pins;
 } Port_ConfigType;
+
+extern const Port_ConfigType Port_Config;
 
 #endif // PORT_PB_CFG_H

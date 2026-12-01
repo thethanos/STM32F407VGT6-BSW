@@ -46,26 +46,6 @@
 
 
 /* ============================================================================
- * Generated clock IDs
- * ========================================================================== */
-
-#define McuConf_McuClockSettingConfig_Clock_168MHz \
-    ((Mcu_ClockType)0U)
-
-/* ============================================================================
- * Generated mode IDs
- * ========================================================================== */
-
-#define McuConf_McuModeSettingConfig_Sleep \
-    ((Mcu_ModeType)0U)
-
-#define McuConf_McuModeSettingConfig_Stop \
-    ((Mcu_ModeType)1U)
-
-#define McuConf_McuModeSettingConfig_Standby \
-    ((Mcu_ModeType)2U)
-
-/* ============================================================================
  * Configuration version
  * ========================================================================== */
 
