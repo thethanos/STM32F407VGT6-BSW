@@ -1,6 +1,7 @@
 #include "Dio.h"
 #include "Det.h"
 #include "Gpio_Hw.h"
+#include "SchM_Dio.h"
 
 #define DIO_PORT_MASK 0xFFFFU
 #define GPIO_BSRR_RESET_SHIFT 16U
@@ -83,8 +84,11 @@ Dio_LevelType Dio_FlipChannel(Dio_ChannelType ChannelID) {
         return ((port->IDR & pinMask) != 0U) ? STD_HIGH : STD_LOW;
     }
 
+    SchM_Enter_Dio_DIO_EXCLUSIVE_AREA_0();
     const uint32 odr = port->ODR;
     port->BSRR = ((odr & pinMask) << GPIO_BSRR_RESET_SHIFT) | (~odr & pinMask);
+    SchM_Exit_Dio_DIO_EXCLUSIVE_AREA_0();
+    
     if ((odr & pinMask) != 0U) {
         return STD_LOW;
     }

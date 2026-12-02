@@ -2,6 +2,7 @@
 #include "Port_Cfg.h"
 #include "Det.h"
 #include "Gpio_Hw.h"
+#include "SchM_Port.h"
 
 
 #define PORT_MODER_INPUT    0U
@@ -69,16 +70,11 @@ void Port_Init(const Port_ConfigType *ConfigPtr) {
         clockMask |= (1UL << GpioHw_PortIdx(ConfigPtr->Pins[index].PinId));
     }
 
-    // enter critical section tbd
     RCC->AHB1ENR |= clockMask;
     (void)RCC->AHB1ENR;
 
-    // exit critical sectiob tbd
-
     for (uint16 index = 0U; index < ConfigPtr->NumberOfPortPins; index++) {
-        // enter critical section tbd
         Port_ConfigurePin(&ConfigPtr->Pins[index]);
-        // exit critical section tbd
     }
 
     Port_ConfigPtr = ConfigPtr;
@@ -105,11 +101,11 @@ void Port_RefreshPortDirection(void) {
         const uint32 mask = 0x03UL << pos2;
         const uint32 moder = (cfg->Direction == PORT_PIN_OUT) ? PORT_MODER_OUTPUT : PORT_MODER_INPUT;
 
-        // enter ctitical section
+        SchM_Enter_Port_PORT_EXCLUSIVE_AREA_0();
         const uint32 current = (gpio->MODER & mask) >> pos2;
         if ((current == PORT_MODER_INPUT) || (current == PORT_MODER_OUTPUT)) {
             gpio->MODER = (gpio->MODER & ~mask) | (moder << pos2);
         }
-        // exit critical section
+        SchM_Exit_Port_PORT_EXCLUSIVE_AREA_0();
     }
 }

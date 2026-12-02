@@ -2,6 +2,7 @@
 #include "Dem.h"
 #include "Dem_Cfg.h"
 #include "Det.h"
+#include "SchM_Mcu.h"
 #include "Std_Types.h"
 #include "stm32f407xx.h"
 #include "Mcu_Cfg.h"
@@ -55,15 +56,15 @@ static Std_ReturnType Mcu_WaitEqual(volatile uint32* reg, uint32 mask, uint32 ex
 static Std_ReturnType Mcu_EncodeHpre(uint32 divider, uint32* code) {
     switch (divider) {
         case 1U: *code = RCC_CFGR_HPRE_DIV1; break;
-        case 2U: *code = RCC_CFGR_HPRE_DIV2; break; 
+        case 2U: *code = RCC_CFGR_HPRE_DIV2; break;
         case 4U: *code = RCC_CFGR_HPRE_DIV4; break;
-        case 8U: *code = RCC_CFGR_HPRE_DIV8; break;   
+        case 8U: *code = RCC_CFGR_HPRE_DIV8; break;
         case 16U: *code = RCC_CFGR_HPRE_DIV16; break;
-        case 64U: *code = RCC_CFGR_HPRE_DIV64; break; 
+        case 64U: *code = RCC_CFGR_HPRE_DIV64; break;
         case 128U: *code = RCC_CFGR_HPRE_DIV128; break;
         case 256U: *code = RCC_CFGR_HPRE_DIV256; break;
         case 512U: *code = RCC_CFGR_HPRE_DIV512; break;
-        default: return E_NOT_OK;   
+        default: return E_NOT_OK;
     }
     return E_OK;
 }
@@ -71,9 +72,9 @@ static Std_ReturnType Mcu_EncodeHpre(uint32 divider, uint32* code) {
 static Std_ReturnType Mcu_EncodePpre1(uint32 divider, uint32* code) {
     switch (divider) {
         case 1U: *code = RCC_CFGR_PPRE1_DIV1; break;
-        case 2U: *code = RCC_CFGR_PPRE1_DIV2; break; 
+        case 2U: *code = RCC_CFGR_PPRE1_DIV2; break;
         case 4U: *code = RCC_CFGR_PPRE1_DIV4; break;
-        case 8U: *code = RCC_CFGR_PPRE1_DIV8; break;   
+        case 8U: *code = RCC_CFGR_PPRE1_DIV8; break;
         case 16U: *code = RCC_CFGR_PPRE1_DIV16; break;
         default: return E_NOT_OK;
     }
@@ -83,9 +84,9 @@ static Std_ReturnType Mcu_EncodePpre1(uint32 divider, uint32* code) {
 static Std_ReturnType Mcu_EncodePpre2(uint32 divider, uint32* code) {
     switch (divider) {
         case 1U: *code = RCC_CFGR_PPRE2_DIV1; break;
-        case 2U: *code = RCC_CFGR_PPRE2_DIV2; break; 
+        case 2U: *code = RCC_CFGR_PPRE2_DIV2; break;
         case 4U: *code = RCC_CFGR_PPRE2_DIV4; break;
-        case 8U: *code = RCC_CFGR_PPRE2_DIV8; break;   
+        case 8U: *code = RCC_CFGR_PPRE2_DIV8; break;
         case 16U: *code = RCC_CFGR_PPRE2_DIV16; break;
         default: return E_NOT_OK;
     }
@@ -220,7 +221,7 @@ Mcu_PllStatusType Mcu_GetPllStatus(void) {
     if ((RCC->CR & RCC_CR_PLLRDY) == 0U) {
         return MCU_PLL_UNLOCKED;
     }
-    
+
     return MCU_PLL_LOCKED;
 }
 
@@ -254,7 +255,7 @@ Mcu_RawResetType Mcu_GetResetRawValue(void) {
         return MCU_RESET_RAW_UNDEFINED;
     }
 
-    const uint32 reset_mask = RCC_CSR_BORRSTF  | RCC_CSR_PINRSTF  | 
+    const uint32 reset_mask = RCC_CSR_BORRSTF  | RCC_CSR_PINRSTF  |
                               RCC_CSR_PORRSTF  | RCC_CSR_SFTRSTF  |
                               RCC_CSR_IWDGRSTF | RCC_CSR_WWDGRSTF |
                               RCC_CSR_LPWRRSTF;
@@ -291,14 +292,14 @@ Mcu_ResetType Mcu_GetResetReason(void) {
 
 Std_ReturnType Mcu_InitRamSection(Mcu_RamSectionType RamSection) {
     if (Mcu_Status == MCU_UNINIT) {
-#if (MCU_DEV_ERROR_DETECT == STD_ON) 
+#if (MCU_DEV_ERROR_DETECT == STD_ON)
         (void)Det_ReportError(MCU_MODULE_ID, MCU_INSTANCE_ID, MCU_INITRAMSECTION_SID, MCU_E_UNINIT);
 #endif
         return E_NOT_OK;
     }
 
     if (RamSection >= Mcu_ConfigPtr->NumRamSectorSettings) {
-#if (MCU_DEV_ERROR_DETECT == STD_ON) 
+#if (MCU_DEV_ERROR_DETECT == STD_ON)
         (void)Det_ReportError(MCU_MODULE_ID, MCU_INSTANCE_ID, MCU_INITRAMSECTION_SID, MCU_E_PARAM_RAMSECTION);
 #endif
         return E_NOT_OK;
@@ -317,7 +318,7 @@ Std_ReturnType Mcu_InitRamSection(Mcu_RamSectionType RamSection) {
             default: return E_NOT_OK;
         }
     }
-    
+
     return E_OK;
 }
 
@@ -358,11 +359,14 @@ void Mcu_SetMode(Mcu_ModeType McuMode) {
     }
 
     const uint32 lp_bits = PWR_CR_PDDS | PWR_CR_LPDS | PWR_CR_FPDS;
+    boolean invalidMode = FALSE;
+
+    SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_0();
     switch (cfg->PowerMode) {
         case MCU_RUN:
             PWR->CR &= ~lp_bits;
             SCB->SCR &= ~(SCB_SCR_SLEEPDEEP_Msk | SCB_SCR_SLEEPONEXIT_Msk);
-            return;
+            break; // cannot return inside critical section
         case MCU_SLEEP:
             SCB->SCR &= ~SCB_SCR_SLEEPDEEP_Msk;
             break;
@@ -376,10 +380,19 @@ void Mcu_SetMode(Mcu_ModeType McuMode) {
             SCB->SCR |= SCB_SCR_SLEEPDEEP_Msk;
             break;
         default:
+            invalidMode = TRUE; // cannot use Det_ReportError inside critical section
+    }
+    SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_0();
+
+    if (invalidMode == TRUE) {
 #if (MCU_DEV_ERROR_DETECT == STD_ON)
-            (void)Det_ReportError(MCU_MODULE_ID, MCU_INSTANCE_ID, MCU_SETMODE_SID, MCU_E_PARAM_MODE);
+        (void)Det_ReportError(MCU_MODULE_ID, MCU_INSTANCE_ID, MCU_SETMODE_SID, MCU_E_PARAM_MODE);
 #endif
-            return;
+        return;
+    }
+
+    if (cfg->PowerMode == MCU_RUN) {
+        return;
     }
 
     if (cfg->SleepOnExit == TRUE) {
