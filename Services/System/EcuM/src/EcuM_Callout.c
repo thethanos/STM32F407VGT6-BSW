@@ -3,15 +3,15 @@
 #include "EcuM_PBcfg.h"
 #include "Mcu.h"
 
-EcuM_ConfigType* EcuM_DeterminePbConfiguration(void) {
+FUNC_P2CONST(EcuM_ConfigType, AUTOMATIC, ECUM_CODE) EcuM_DeterminePbConfiguration(void) {
     return &EcuM_Config;
 }
 
-void EcuM_AL_DriverInitZero(void) {}
+FUNC(void, ECUM_CODE) EcuM_AL_DriverInitZero(void) {}
 
-void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
+FUNC(void, ECUM_CODE) EcuM_AL_DriverInitOne(P2CONST(EcuM_ConfigType, AUTOMATIC, ECUM_APPL_CONST) ConfigPtr) {
     if ((ConfigPtr == NULL_PTR) || (ConfigPtr->McuConfigPtr == NULL_PTR)) {
-        // report error
+        // use error hook
         return;
     }
 
@@ -19,7 +19,7 @@ void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
 
 #if (MCU_INIT_CLOCK == STD_ON)
     if (Mcu_InitClock(ConfigPtr->StartupClockSetting) != E_OK) {
-        // report error
+        // use error hook
         return;
     }
 #endif
