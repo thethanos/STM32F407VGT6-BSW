@@ -3,13 +3,13 @@
 #include "EcuM_PBcfg.h"
 #include "Mcu.h"
 
-FUNC_P2CONST(EcuM_ConfigType, AUTOMATIC, ECUM_CODE) EcuM_DeterminePbConfiguration(void) {
+const EcuM_ConfigType* EcuM_DeterminePbConfiguration(void) {
     return &EcuM_Config;
 }
 
-FUNC(void, ECUM_CODE) EcuM_AL_DriverInitZero(void) {}
+void EcuM_AL_DriverInitZero(void) {}
 
-FUNC(void, ECUM_CODE) EcuM_AL_DriverInitOne(P2CONST(EcuM_ConfigType, AUTOMATIC, ECUM_APPL_CONST) ConfigPtr) {
+void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
     if ((ConfigPtr == NULL_PTR) || (ConfigPtr->McuConfigPtr == NULL_PTR)) {
         // use error hook
         return;

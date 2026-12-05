@@ -5,7 +5,7 @@
 
 static const EcuM_ConfigType* EcuM_ActiveConfigPtr = NULL_PTR;
 
-FUNC(void, ECUM_CODE) EcuM_Init(void) {
+void EcuM_Init(void) {
     EcuM_AL_DriverInitZero();
 
     EcuM_ActiveConfigPtr = EcuM_DeterminePbConfiguration();
