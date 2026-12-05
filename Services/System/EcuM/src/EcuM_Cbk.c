@@ -1,4 +1,4 @@
-#include "EcuM_Callout.h"
+#include "EcuM_Cbk.h"
 
 #include "EcuM_PBcfg.h"
 #include "Mcu.h"
@@ -11,7 +11,7 @@ void EcuM_AL_DriverInitZero(void) {}
 
 void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
     if ((ConfigPtr == NULL_PTR) || (ConfigPtr->McuConfigPtr == NULL_PTR)) {
-        // use error hook
+        EcuM_ErrorHook(ECUM_E_CONFIGURATION_DATA_INCONSISTENT);
         return;
     }
 
@@ -19,7 +19,7 @@ void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
 
 #if (MCU_INIT_CLOCK == STD_ON)
     if (Mcu_InitClock(ConfigPtr->StartupClockSetting) != E_OK) {
-        // use error hook
+        EcuM_ErrorHook(ECUM_E_MCU_INIT_FAILED);
         return;
     }
 #endif
@@ -28,4 +28,10 @@ void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
     while (Mcu_GetPllStatus() != MCU_PLL_LOCKED);
     Mcu_DistributePllClock();
 #endif
+}
+
+void EcuM_ErrorHook(uint16 reason) {
+    (void)reason;
+
+    while(1);
 }

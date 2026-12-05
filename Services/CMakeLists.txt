@@ -11,7 +11,7 @@ add_library(services STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Det/src/Det.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Dem/src/Dem.c
     ${CMAKE_CURRENT_SOURCE_DIR}/System/EcuM/src/EcuM.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/System/EcuM/src/EcuM_Callout.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/System/EcuM/src/EcuM_Cbk.c
 )
 
 target_include_directories(services PUBLIC

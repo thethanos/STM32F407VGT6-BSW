@@ -3,6 +3,8 @@
 
 #include "Mcu_PBcfg.h"
 
+#define ECUM_CONFIG_CONSISTENCY_HASH (0xC0FFEE42U) // should be generated
+
 typedef struct {
     const Mcu_ConfigType* McuConfigPtr;
     Mcu_ClockType StartupClockSetting;

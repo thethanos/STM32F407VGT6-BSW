@@ -3,5 +3,6 @@
 const EcuM_ConfigType EcuM_Config =
 {
     .McuConfigPtr = &Mcu_Config,
-    .StartupClockSetting = 0U
+    .StartupClockSetting = 0U,
+    .ConfigConsistencyHash = ECUM_CONFIG_CONSISTENCY_HASH
 };
