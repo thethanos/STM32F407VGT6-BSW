@@ -1,0 +1,26 @@
+OIL_VERSION = "2.5";
+IMPLEMENTATION trampoline {
+  TASK { UINT32 STACKSIZE = 512; };
+  ISR  { UINT32 STACKSIZE = 256; };
+};
+CPU Ecu {
+  OS Os {
+    STATUS = EXTENDED;
+    STARTUPHOOK = TRUE; ERRORHOOK = TRUE; SHUTDOWNHOOK = TRUE;
+    SYSTEM_CALL = TRUE;          /* required by the cortex-m port (SVC) */
+    BUILD = FALSE;
+  };
+  APPMODE AppMode_Default {};
+
+  TASK OsTask_BswInit {          /* runs EcuM_StartupTwo */
+    PRIORITY = 10; ACTIVATION = 1; SCHEDULE = FULL;
+    AUTOSTART = TRUE { APPMODE = AppMode_Default; };
+  };
+  TASK OsTask_Bsw_5ms  { PRIORITY = 8; ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; };
+  TASK OsTask_App_10ms { PRIORITY = 5; ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; };
+
+  /* SystemCounter (SysTick, 1 ms) is defined by the cortex-m machine config */
+  ALARM Alarm_Bsw_5ms  { COUNTER = SystemCounter; ACTION = ACTIVATETASK { TASK = OsTask_Bsw_5ms; };  AUTOSTART = FALSE; };
+  ALARM Alarm_App_10ms { COUNTER = SystemCounter; ACTION = ACTIVATETASK { TASK = OsTask_App_10ms; }; AUTOSTART = FALSE; };
+  /* Later: SCHEDULETABLE instead of alarms; ISR Gpt_Tim2_Isr { CATEGORY = 2; PRIORITY = x; SOURCE = TIM2_IRQ; }; */
+};

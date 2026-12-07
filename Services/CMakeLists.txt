@@ -5,7 +5,7 @@ file(GLOB SERVICES_GENERATED_SOURCES CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SO
 add_library(services_generated STATIC ${SERVICES_GENERATED_SOURCES})
 target_include_directories(services_generated PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Generated/include)
 
-target_link_libraries(services_generated PRIVATE mcal_generated)
+target_link_libraries(services_generated PRIVATE mcal_generated trampolinertos stm32cubemx)
 
 add_library(services STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Det/src/Det.c

@@ -1,0 +1,11 @@
+Os.oil: \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/config.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/kernel.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/api.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/api_ioc.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/cortex-m/config.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/cortex-m/armv7em/config.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/cortex-m/armv7em/buildOptions.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/cortex-m/armv7em/stm32f407/buildOptionsTarget.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/cortex-m/armv7em/stm32f407/config.oil \
+ /home/master/Desktop/cpp/stm32/AUTOSAR Classic/TrampolineRTOS/goil/templates/config/config2.5.oil
