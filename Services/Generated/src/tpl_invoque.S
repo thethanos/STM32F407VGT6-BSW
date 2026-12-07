@@ -50,6 +50,7 @@
   */
 .global GetActiveApplicationMode
 .type   GetActiveApplicationMode, %function
+.thumb_func
 GetActiveApplicationMode:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -70,6 +71,7 @@ GetActiveApplicationMode:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 GetActiveApplicationMode_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -86,6 +88,7 @@ GetActiveApplicationMode_direct_call:
   */
 .global tpl_start_os
 .type   tpl_start_os, %function
+.thumb_func
 tpl_start_os:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -106,6 +109,7 @@ tpl_start_os:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 StartOS_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -122,6 +126,7 @@ StartOS_direct_call:
   */
 .global ShutdownOS
 .type   ShutdownOS, %function
+.thumb_func
 ShutdownOS:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -142,6 +147,7 @@ ShutdownOS:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 ShutdownOS_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -158,6 +164,7 @@ ShutdownOS_direct_call:
   */
 .global EnableAllInterrupts
 .type   EnableAllInterrupts, %function
+.thumb_func
 EnableAllInterrupts:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -178,6 +185,7 @@ EnableAllInterrupts:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 EnableAllInterrupts_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -196,6 +204,7 @@ EnableAllInterrupts_direct_call:
   */
 .global DisableAllInterrupts
 .type   DisableAllInterrupts, %function
+.thumb_func
 DisableAllInterrupts:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -216,6 +225,7 @@ DisableAllInterrupts:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 DisableAllInterrupts_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -234,6 +244,7 @@ DisableAllInterrupts_direct_call:
   */
 .global ResumeAllInterrupts
 .type   ResumeAllInterrupts, %function
+.thumb_func
 ResumeAllInterrupts:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -254,6 +265,7 @@ ResumeAllInterrupts:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 ResumeAllInterrupts_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -272,6 +284,7 @@ ResumeAllInterrupts_direct_call:
   */
 .global SuspendAllInterrupts
 .type   SuspendAllInterrupts, %function
+.thumb_func
 SuspendAllInterrupts:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -292,6 +305,7 @@ SuspendAllInterrupts:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 SuspendAllInterrupts_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -310,6 +324,7 @@ SuspendAllInterrupts_direct_call:
   */
 .global ResumeOSInterrupts
 .type   ResumeOSInterrupts, %function
+.thumb_func
 ResumeOSInterrupts:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -330,6 +345,7 @@ ResumeOSInterrupts:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 ResumeOSInterrupts_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -348,6 +364,7 @@ ResumeOSInterrupts_direct_call:
   */
 .global SuspendOSInterrupts
 .type   SuspendOSInterrupts, %function
+.thumb_func
 SuspendOSInterrupts:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -368,6 +385,7 @@ SuspendOSInterrupts:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 SuspendOSInterrupts_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -386,6 +404,7 @@ SuspendOSInterrupts_direct_call:
   */
 .global CallTerminateISR2
 .type   CallTerminateISR2, %function
+.thumb_func
 CallTerminateISR2:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -406,6 +425,7 @@ CallTerminateISR2:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 CallTerminateISR2_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -424,6 +444,7 @@ CallTerminateISR2_direct_call:
   */
 .global ActivateTask
 .type   ActivateTask, %function
+.thumb_func
 ActivateTask:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -444,6 +465,7 @@ ActivateTask:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 ActivateTask_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -460,6 +482,7 @@ ActivateTask_direct_call:
   */
 .global TerminateTask
 .type   TerminateTask, %function
+.thumb_func
 TerminateTask:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -480,6 +503,7 @@ TerminateTask:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 TerminateTask_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -496,6 +520,7 @@ TerminateTask_direct_call:
   */
 .global ChainTask
 .type   ChainTask, %function
+.thumb_func
 ChainTask:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -516,6 +541,7 @@ ChainTask:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 ChainTask_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -532,6 +558,7 @@ ChainTask_direct_call:
   */
 .global Schedule
 .type   Schedule, %function
+.thumb_func
 Schedule:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -552,6 +579,7 @@ Schedule:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 Schedule_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -568,6 +596,7 @@ Schedule_direct_call:
   */
 .global GetTaskID
 .type   GetTaskID, %function
+.thumb_func
 GetTaskID:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -588,6 +617,7 @@ GetTaskID:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 GetTaskID_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -604,6 +634,7 @@ GetTaskID_direct_call:
   */
 .global GetTaskState
 .type   GetTaskState, %function
+.thumb_func
 GetTaskState:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -624,6 +655,7 @@ GetTaskState:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 GetTaskState_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -640,6 +672,7 @@ GetTaskState_direct_call:
   */
 .global CallTerminateTask
 .type   CallTerminateTask, %function
+.thumb_func
 CallTerminateTask:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -660,6 +693,7 @@ CallTerminateTask:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 CallTerminateTask_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -678,6 +712,7 @@ CallTerminateTask_direct_call:
   */
 .global GetResource
 .type   GetResource, %function
+.thumb_func
 GetResource:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -698,6 +733,7 @@ GetResource:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 GetResource_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -714,6 +750,7 @@ GetResource_direct_call:
   */
 .global ReleaseResource
 .type   ReleaseResource, %function
+.thumb_func
 ReleaseResource:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -734,6 +771,7 @@ ReleaseResource:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 ReleaseResource_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -750,6 +788,7 @@ ReleaseResource_direct_call:
   */
 .global GetAlarmBase
 .type   GetAlarmBase, %function
+.thumb_func
 GetAlarmBase:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -770,6 +809,7 @@ GetAlarmBase:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 GetAlarmBase_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -786,6 +826,7 @@ GetAlarmBase_direct_call:
   */
 .global GetAlarm
 .type   GetAlarm, %function
+.thumb_func
 GetAlarm:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -806,6 +847,7 @@ GetAlarm:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 GetAlarm_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -822,6 +864,7 @@ GetAlarm_direct_call:
   */
 .global SetRelAlarm
 .type   SetRelAlarm, %function
+.thumb_func
 SetRelAlarm:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -842,6 +885,7 @@ SetRelAlarm:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 SetRelAlarm_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -858,6 +902,7 @@ SetRelAlarm_direct_call:
   */
 .global SetAbsAlarm
 .type   SetAbsAlarm, %function
+.thumb_func
 SetAbsAlarm:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -878,6 +923,7 @@ SetAbsAlarm:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 SetAbsAlarm_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call
@@ -894,6 +940,7 @@ SetAbsAlarm_direct_call:
   */
 .global CancelAlarm
 .type   CancelAlarm, %function
+.thumb_func
 CancelAlarm:
     /*-------------------------------------------------------------------------
      * Check the ISR_NUMBER field of the PSR
@@ -914,6 +961,7 @@ CancelAlarm:
      * return from the service wrapper
      */
     bx   lr
+.thumb_func
 CancelAlarm_direct_call:
     /*-------------------------------------------------------------------------
      * We are in handler mode so we do a simple function call

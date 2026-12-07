@@ -70,8 +70,7 @@
  ******************************************************************************/
 .global tpl_primary_irq_handler_SysTick
 .type   tpl_primary_irq_handler_SysTick, %function
-
-/*---------------------------------------------------------------------------*/
+.thumb_func
 tpl_primary_irq_handler_SysTick:
 
     /*-----------------------------------------------------------------------*
@@ -130,7 +129,7 @@ tpl_primary_irq_handler_SysTick:
     ldr  r0,=tpl_kern
     ldr  r0,[r0,#TPL_KERN_OFFSET_S_RUNNING]
     bl   tpl_load_context_under_it
-
+.thumb_func
 tpl_SysTick_no_context_switch:
 
     /*-------------------------------------------------------------------------

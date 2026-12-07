@@ -1,14 +1,16 @@
 #ifndef ECUM_PB_CFG_H
 #define ECUM_PB_CFG_H
 
+#include "Os.h"
 #include "Mcu_PBcfg.h"
 
 #define ECUM_CONFIG_CONSISTENCY_HASH (0xC0FFEE42U) // should be generated
 
 typedef struct {
-    const Mcu_ConfigType* McuConfigPtr;
-    Mcu_ClockType StartupClockSetting;
-    uint32 ConfigConsistencyHash;
+    const Mcu_ConfigType*   McuConfigPtr;
+    Mcu_ClockType           StartupClockSetting;
+    const AppModeType*      DefaultAppMode;
+    uint32                  ConfigConsistencyHash;
 } EcuM_ConfigType;
 
 extern const EcuM_ConfigType EcuM_Config;

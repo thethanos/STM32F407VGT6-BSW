@@ -2,6 +2,7 @@
 #include "EcuM_PBcfg.h"
 
 #include "EcuM_Cbk.h"
+#include "Os.h"
 
 static const EcuM_ConfigType* EcuM_ActiveConfigPtr = NULL_PTR;
 
@@ -15,6 +16,9 @@ void EcuM_Init(void) {
     }
 
     EcuM_AL_DriverInitOne(EcuM_ActiveConfigPtr);
+    EcuM_StartupTwo();
+    StartOS(*EcuM_ActiveConfigPtr->DefaultAppMode);
+}
 
-    // to be continued
+void EcuM_StartupTwo(void) {
 }
