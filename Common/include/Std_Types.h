@@ -1,18 +1,13 @@
 #ifndef STD_TYPES_H
 #define STD_TYPES_H
 
-#include <stdint.h>
-#include <stdbool.h>
+#include "Platform_Types.h"
 
-#define STD_TYPES_AR_RELEASE_MAJOR_VERSION      (4U)
-#define STD_TYPES_AR_RELEASE_MINOR_VERSION      (3U)
+#define STD_TYPES_AR_RELEASE_MAJOR_VERSION      (24U)
+#define STD_TYPES_AR_RELEASE_MINOR_VERSION      (11U)
 #define STD_TYPES_AR_RELEASE_REVISION_VERSION   (1U)
 
 typedef uint8_t  Std_ReturnType;
-typedef uint8_t  boolean;
-typedef uint8_t  uint8;
-typedef uint16_t uint16;
-typedef uint32_t uint32;
 
 #ifndef STATUSTYPES_DEFINED
 #define STATUSTYPES_DEFINED
@@ -22,17 +17,16 @@ typedef uint32_t uint32;
 
 #define NULL_PTR                                (void*)0
 
+#ifndef E_OK_DEFINED
+#define E_OK_DEFINED
 #define E_OK                                    ((Std_ReturnType)0x00U)
+#endif
+
+#ifndef E_NOT_OK_DEFINED
+#define E_NOT_OK_DEFINED
 #define E_NOT_OK                                ((Std_ReturnType)0x01U)
-
 #endif
 
-#ifndef TRUE
-#define TRUE                                    (1U)
-#endif
-
-#ifndef FALSE
-#define FALSE                                   (0U)
 #endif
 
 #define STD_HIGH                                (0x01U)
