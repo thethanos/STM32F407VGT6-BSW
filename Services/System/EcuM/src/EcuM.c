@@ -3,6 +3,7 @@
 
 #include "EcuM_Cbk.h"
 #include "Os.h"
+#include "SchM.h"
 
 static const EcuM_ConfigType* EcuM_ActiveConfigPtr = NULL_PTR;
 
@@ -15,10 +16,15 @@ void EcuM_Init(void) {
         return;
     }
 
-    EcuM_AL_DriverInitOne(EcuM_ActiveConfigPtr);
-    EcuM_StartupTwo();
+    EcuM_AL_DriverInitOne();
+
     StartOS(*EcuM_ActiveConfigPtr->DefaultAppMode);
 }
 
-void EcuM_StartupTwo(void) {
+void EcuM_StartupTwo(void) {       
+    SchM_Init();
+    //EcuM_AL_DriverInitTwo(EcuM_ActiveConfigPtr);
+    //EcuM_AL_DriverInitThree(EcuM_ActiveConfigPtr);
+    //(void)SetRelAlarm(Alarm_Bsw_5ms, 5, 5);   /* later: BswM */
+    //(void)SetRelAlarm(Alarm_App_10ms, 10, 10);
 }

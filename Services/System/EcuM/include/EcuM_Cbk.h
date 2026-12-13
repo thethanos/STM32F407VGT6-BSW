@@ -10,7 +10,7 @@
 
 const EcuM_ConfigType* EcuM_DeterminePbConfiguration(void);
 void EcuM_AL_DriverInitZero(void);
-void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr);
+void EcuM_AL_DriverInitOne(void);
 
 void EcuM_ErrorHook(uint16 reason);
 

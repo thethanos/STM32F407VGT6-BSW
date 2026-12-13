@@ -3,12 +3,14 @@
 
 #include "Os.h"
 #include "Mcu_PBcfg.h"
+#include "Port_PBcfg.h"
 
 #define ECUM_CONFIG_CONSISTENCY_HASH (0xC0FFEE42U) // should be generated
 
 typedef struct {
     const Mcu_ConfigType*   McuConfigPtr;
     Mcu_ClockType           StartupClockSetting;
+    const Port_ConfigType*  PortConfigPtr;
     const AppModeType*      DefaultAppMode;
     uint32                  ConfigConsistencyHash;
 } EcuM_ConfigType;

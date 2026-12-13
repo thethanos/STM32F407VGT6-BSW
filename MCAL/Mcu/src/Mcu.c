@@ -243,7 +243,11 @@ Std_ReturnType Mcu_DistributePllClock(void) {
 
     RCC->CFGR = ((RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL);
 
-    return Mcu_WaitEqual(&RCC->CFGR, RCC_CFGR_SWS, RCC_CFGR_SWS_PLL, CLOCK_SOURCE_SWITCH_TIMEOUT);
+    Std_ReturnType res = Mcu_WaitEqual(&RCC->CFGR, RCC_CFGR_SWS, RCC_CFGR_SWS_PLL, CLOCK_SOURCE_SWITCH_TIMEOUT);
+    if (res == E_OK) {
+        SystemCoreClockUpdate();
+    }
+    return res;
 }
 #endif
 
@@ -404,6 +408,10 @@ void Mcu_SetMode(Mcu_ModeType McuMode) {
     __DSB();
     __WFI();
     __ISB();
+
+    if (cfg->PowerMode == MCU_STOP) {
+        SystemCoreClockUpdate();
+    }
 
     SCB->SCR &= ~SCB_SCR_SLEEPDEEP_Msk;
 }

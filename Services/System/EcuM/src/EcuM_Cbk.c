@@ -2,6 +2,7 @@
 
 #include "EcuM_PBcfg.h"
 #include "Mcu.h"
+#include "Port.h"
 
 const EcuM_ConfigType* EcuM_DeterminePbConfiguration(void) {
     return &EcuM_Config;
@@ -9,16 +10,11 @@ const EcuM_ConfigType* EcuM_DeterminePbConfiguration(void) {
 
 void EcuM_AL_DriverInitZero(void) {}
 
-void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
-    if ((ConfigPtr == NULL_PTR) || (ConfigPtr->McuConfigPtr == NULL_PTR)) {
-        EcuM_ErrorHook(ECUM_E_CONFIGURATION_DATA_INCONSISTENT);
-        return;
-    }
-
-    Mcu_Init(ConfigPtr->McuConfigPtr);
+void EcuM_AL_DriverInitOne() {
+    Mcu_Init(EcuM_Config.McuConfigPtr);
 
 #if (MCU_INIT_CLOCK == STD_ON)
-    if (Mcu_InitClock(ConfigPtr->StartupClockSetting) != E_OK) {
+    if (Mcu_InitClock(EcuM_Config.StartupClockSetting) != E_OK) {
         EcuM_ErrorHook(ECUM_E_MCU_INIT_FAILED);
         return;
     }
@@ -28,6 +24,8 @@ void EcuM_AL_DriverInitOne(const EcuM_ConfigType* ConfigPtr) {
     while (Mcu_GetPllStatus() != MCU_PLL_LOCKED);
     Mcu_DistributePllClock();
 #endif
+
+    Port_Init(EcuM_Config.PortConfigPtr);
 }
 
 void EcuM_ErrorHook(uint16 reason) {
