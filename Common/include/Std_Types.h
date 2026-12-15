@@ -3,8 +3,8 @@
 
 #include "Platform_Types.h"
 
-#define STD_TYPES_AR_RELEASE_MAJOR_VERSION      (24U)
-#define STD_TYPES_AR_RELEASE_MINOR_VERSION      (11U)
+#define STD_TYPES_AR_RELEASE_MAJOR_VERSION      (4U)
+#define STD_TYPES_AR_RELEASE_MINOR_VERSION      (10U)
 #define STD_TYPES_AR_RELEASE_REVISION_VERSION   (1U)
 
 typedef uint8_t  Std_ReturnType;

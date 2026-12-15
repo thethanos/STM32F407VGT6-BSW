@@ -7,7 +7,8 @@ target_include_directories(mcal_generated PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Gen
 
 target_link_libraries(mcal_generated PUBLIC common PRIVATE stm32cubemx)
 
-add_library(mcal STATIC 
+add_library(mcal STATIC
+    Gpt/src/Gpt.c
     Mcu/src/Mcu.c
     Dio/src/Dio.c
     Port/src/Port.c
@@ -15,6 +16,7 @@ add_library(mcal STATIC
 
 target_include_directories(mcal 
     PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/Gpt/include
         ${CMAKE_CURRENT_SOURCE_DIR}/Mcu/include
         ${CMAKE_CURRENT_SOURCE_DIR}/Dio/include
         ${CMAKE_CURRENT_SOURCE_DIR}/Port/include

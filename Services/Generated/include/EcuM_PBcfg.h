@@ -1,6 +1,7 @@
 #ifndef ECUM_PB_CFG_H
 #define ECUM_PB_CFG_H
 
+#include "Gpt_PBcfg.h"
 #include "Os.h"
 #include "Mcu_PBcfg.h"
 #include "Port_PBcfg.h"
@@ -11,6 +12,7 @@ typedef struct {
     const Mcu_ConfigType*   McuConfigPtr;
     Mcu_ClockType           StartupClockSetting;
     const Port_ConfigType*  PortConfigPtr;
+    const Gpt_ConfigType*   GptConfigPtr;
     const AppModeType*      DefaultAppMode;
     uint32                  ConfigConsistencyHash;
 } EcuM_ConfigType;

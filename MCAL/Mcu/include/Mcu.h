@@ -5,13 +5,13 @@
 #include "Mcu_Cfg.h"
 #include "Mcu_PBcfg.h"
 
-#define MCU_VENDOR_ID                   ((uint16)0xFFFFU)
-#define MCU_AR_RELEASE_MAJOR_VERSION    4U
-#define MCU_AR_RELEASE_MINOR_VERSION    4U
-#define MCU_AR_RELEASE_REVISION_VERSION 0U
-#define MCU_SW_MAJOR_VERSION            ((uint8)1)
-#define MCU_SW_MINOR_VERSION            ((uint8)0)
-#define MCU_SW_PATCH_VERSION            ((uint8)0)
+#define MCU_VENDOR_ID                       ((uint16)0xFFFFU)
+#define MCU_AR_RELEASE_MAJOR_VERSION        (4U)
+#define MCU_AR_RELEASE_MINOR_VERSION        (10U)
+#define MCU_AR_RELEASE_REVISION_VERSION     (0U)
+#define MCU_SW_MAJOR_VERSION                ((uint8)1)
+#define MCU_SW_MINOR_VERSION                ((uint8)0)
+#define MCU_SW_PATCH_VERSION                ((uint8)0)
 
 #define MCU_INIT_SID                ((uint8)0x00)
 #define MCU_INITRAMSECTION_SID      ((uint8)0x01)

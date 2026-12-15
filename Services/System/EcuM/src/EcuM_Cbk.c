@@ -3,6 +3,7 @@
 #include "EcuM_PBcfg.h"
 #include "Mcu.h"
 #include "Port.h"
+#include "Gpt.h"
 
 const EcuM_ConfigType* EcuM_DeterminePbConfiguration(void) {
     return &EcuM_Config;
@@ -26,6 +27,7 @@ void EcuM_AL_DriverInitOne() {
 #endif
 
     Port_Init(EcuM_Config.PortConfigPtr);
+    Gpt_Init(EcuM_Config.GptConfigPtr);
 }
 
 void EcuM_ErrorHook(uint16 reason) {
