@@ -1,6 +1,7 @@
 #include "Gpt.h"
 #include "Det.h"
 #include "Gpt_PBcfg.h"
+#include "SchM_Gpt.h"
 #include "stm32f407xx.h"
 
 #define GPT_NO_CHANNEL ((Gpt_ChannelType)0xFFU)
@@ -16,6 +17,7 @@ typedef enum {
 typedef struct {
     Gpt_ChannelStateType    State;
     boolean                 NotificationEnabled;
+    Gpt_ValueType           TargetTime;
 } Gpt_ChannelRuntimeType;
 
 static const Gpt_ConfigType* Gpt_ConfigPtr = NULL_PTR;
@@ -70,4 +72,71 @@ void Gpt_Init(const Gpt_ConfigType* ConfigPtr) {
     }
 
     Gpt_ConfigPtr = ConfigPtr;
+}
+
+void Gpt_StartTimer(Gpt_ChannelType Channel, Gpt_ValueType Value) {
+#if (GPT_DEV_ERROR_DETECT == STD_ON)
+    if (Gpt_ConfigPtr == NULL_PTR) {
+        (void)Det_ReportError(GPT_MODULE_ID, GPT_INSTANCE_ID, GPT_STARTTIMER_SID, GPT_E_UNINIT);
+        return;
+    }
+
+    if (Channel >= Gpt_ConfigPtr->NumChannels) {
+        (void)Det_ReportError(GPT_MODULE_ID, GPT_INSTANCE_ID, GPT_STARTTIMER_SID, GPT_E_PARAM_CHANNEL);
+        return;
+    }
+
+    if ((Value < 2U) || (Value > Gpt_ConfigPtr->Channels[Channel].TickValueMax)) {
+        (void)Det_ReportError(GPT_MODULE_ID, GPT_INSTANCE_ID, GPT_STARTTIMER_SID, GPT_E_PARAM_VALUE);
+        return;
+    }
+#endif
+
+    TIM_TypeDef* const tim = Gpt_HwBase[Gpt_ConfigPtr->Channels[Channel].HwTimer];
+
+    SchM_Enter_Gpt_GPT_EXCLUSIVE_AREA_0();
+
+    if (Gpt_ChannelRt[Channel].State == GPT_STATE_RUNNING) {
+        SchM_Exit_Gpt_GPT_EXCLUSIVE_AREA_0();
+        (void)Det_ReportRuntimeError(GPT_MODULE_ID, GPT_INSTANCE_ID, GPT_STARTTIMER_SID, GPT_E_BUSY);
+        return;
+    }
+
+    tim->CR1 &= ~TIM_CR1_CEN;
+    tim->CNT = 0U;
+    tim->ARR = Value - 1U;
+    tim->SR = ~TIM_SR_UIF;
+
+    Gpt_ChannelRt[Channel].TargetTime = Value;
+    Gpt_ChannelRt[Channel].State      = GPT_STATE_RUNNING;
+
+    tim->CR1 |= TIM_CR1_CEN;
+
+    SchM_Exit_Gpt_GPT_EXCLUSIVE_AREA_0();
+}
+
+void Gpt_StopTimer(Gpt_ChannelType Channel) {
+#if (GPT_DEV_ERROR_DETECT == STD_ON)
+    if (Gpt_ConfigPtr == NULL_PTR) {
+        (void)Det_ReportError(GPT_MODULE_ID, GPT_INSTANCE_ID, GPT_STOPTIMER_SID, GPT_E_UNINIT);
+        return;
+    }
+
+    if (Channel >= Gpt_ConfigPtr->NumChannels) {
+        (void)Det_ReportError(GPT_MODULE_ID, GPT_INSTANCE_ID, GPT_STOPTIMER_SID, GPT_E_PARAM_CHANNEL);
+        return;
+    }
+#endif
+
+    TIM_TypeDef* const tim = Gpt_HwBase[Gpt_ConfigPtr->Channels[Channel].HwTimer];
+
+    SchM_Enter_Gpt_GPT_EXCLUSIVE_AREA_0();
+
+    if (Gpt_ChannelRt[Channel].State == GPT_STATE_RUNNING) {
+        tim->CR1 &= ~TIM_CR1_CEN;
+        tim->SR = ~TIM_SR_UIF;
+        Gpt_ChannelRt[Channel].State = GPT_STATE_STOPPED;
+    }
+
+    SchM_Exit_Gpt_GPT_EXCLUSIVE_AREA_0();
 }
