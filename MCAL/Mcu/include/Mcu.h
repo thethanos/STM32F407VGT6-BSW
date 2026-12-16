@@ -1,9 +1,8 @@
 #ifndef MCU_H
 #define MCU_H
 
-#include "Std_Types.h"
+#include "Mcu_Types.h"
 #include "Mcu_Cfg.h"
-#include "Mcu_PBcfg.h"
 
 #define MCU_VENDOR_ID                       ((uint16)0xFFFFU)
 #define MCU_AR_RELEASE_MAJOR_VERSION        (4U)

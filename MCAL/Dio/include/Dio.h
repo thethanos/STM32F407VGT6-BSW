@@ -1,7 +1,8 @@
 #ifndef DIO_H
 #define DIO_H
 
-#include "Dio_PBcfg.h"
+#include "Dio_Types.h"
+#include "Dio_Cfg.h"
 
 #define DIO_READCHANNEL_SID             ((uint8)0x00)
 #define DIO_WRITECHANNEL_SID            ((uint8)0x01)

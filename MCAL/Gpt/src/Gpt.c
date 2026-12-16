@@ -1,7 +1,7 @@
 #include "Gpt.h"
 #include "Det.h"
-#include "Gpt_PBcfg.h"
 #include "SchM_Gpt.h"
+
 #include "stm32f407xx.h"
 
 #define GPT_NO_CHANNEL ((Gpt_ChannelType)0xFFU)

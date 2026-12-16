@@ -53,4 +53,11 @@
 #define MCU_CFG_MINOR_VERSION              0U
 #define MCU_CFG_PATCH_VERSION              0U
 
+
+#define McuConf_McuClockSettingConfig_Clock_168MHz  0U
+
+#define McuConf_McuModeSettingConfig_Sleep          0U
+#define McuConf_McuModeSettingConfig_Stop           1U
+#define McuConf_McuModeSettingConfig_Standby        2U
+
 #endif // MCU_CFG_H

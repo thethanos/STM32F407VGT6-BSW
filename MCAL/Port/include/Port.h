@@ -1,8 +1,7 @@
 #ifndef PORT_H
 #define PORT_H
 
-#include "Std_Types.h"
-#include "Port_PBcfg.h"
+#include "Port_Types.h"
 
 #define PORT_INIT_SID                       ((uint8)0x00)
 #define PORT_REFRESHPORTDIRECTION_SID       ((uint8)0x02)

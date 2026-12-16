@@ -1,5 +1,7 @@
+#include "Port_Types.h"
 #include "Port.h"
 #include "Port_Cfg.h"
+#include "Port_PBcfg.h"
 #include "Det.h"
 #include "Gpio_Hw.h"
 #include "SchM_Port.h"

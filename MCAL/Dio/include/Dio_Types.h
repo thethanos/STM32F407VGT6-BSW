@@ -1,7 +1,7 @@
-#ifndef DIO_PB_CFG_H
-#define DIO_PB_CFG_H
+#ifndef DIO_TYPES_H
+#define DIO_TYPES_H
 
-#include "Dio_Cfg.h"
+#include "Std_Types.h"
 
 typedef uint16    Dio_ChannelType;
 typedef uint8     Dio_PortType;
@@ -14,4 +14,4 @@ typedef struct {
     Dio_PortType    Port;
 } Dio_ChannelGroupType;
 
-#endif // DIO_PB_CFG_H
+#endif // DIO_TYPES_H

@@ -1,3 +1,4 @@
+#include "Gpt_Cfg.h"
 #include "Gpt_PBcfg.h"
 
 static const Gpt_ChannelConfigType Gpt_ChannelConfig[GPT_CHANNEL_COUNT] = {

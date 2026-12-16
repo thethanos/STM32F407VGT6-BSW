@@ -1,10 +1,10 @@
 #ifndef ECUM_PB_CFG_H
 #define ECUM_PB_CFG_H
 
-#include "Gpt_PBcfg.h"
 #include "Os.h"
-#include "Mcu_PBcfg.h"
-#include "Port_PBcfg.h"
+#include "Mcu_Types.h"
+#include "Port_Types.h"
+#include "Gpt_Types.h"
 
 #define ECUM_CONFIG_CONSISTENCY_HASH (0xC0FFEE42U) // should be generated
 

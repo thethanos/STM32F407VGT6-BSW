@@ -1,8 +1,8 @@
 #ifndef GPT_H
 #define GPT_H
 
-#include "Std_Types.h"
-#include "Gpt_PBcfg.h"
+#include "Gpt_Types.h"
+#include "Gpt_Cfg.h"
 
 #define GPT_INIT_SID                ((uint8)0x01)
 #define GPT_STARTTIMER_SID          ((uint8)0x05)
