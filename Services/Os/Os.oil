@@ -22,5 +22,6 @@ CPU Ecu {
   /* SystemCounter (SysTick, 1 ms) is defined by the cortex-m machine config */
   ALARM Alarm_Bsw_5ms  { COUNTER = SystemCounter; ACTION = ACTIVATETASK { TASK = OsTask_Bsw_5ms; };  AUTOSTART = FALSE; };
   ALARM Alarm_App_10ms { COUNTER = SystemCounter; ACTION = ACTIVATETASK { TASK = OsTask_App_10ms; }; AUTOSTART = FALSE; };
-  /* Later: SCHEDULETABLE instead of alarms; ISR Gpt_Tim2_Isr { CATEGORY = 2; PRIORITY = x; SOURCE = TIM2_IRQ; }; */
+  ISR Gpt_Tim2_Isr { CATEGORY = 2; PRIORITY = 1; SOURCE = TIM2_IRQ; };
+  ISR Gpt_Tim3_Isr { CATEGORY = 2; PRIORITY = 1; SOURCE = TIM3_IRQ; };
 };

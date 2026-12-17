@@ -1,6 +1,7 @@
 #include "Gpt.h"
 #include "Det.h"
 #include "SchM_Gpt.h"
+#include "Gpt_Irq.h"
 
 #include "stm32f407xx.h"
 
@@ -139,4 +140,29 @@ void Gpt_StopTimer(Gpt_ChannelType Channel) {
     }
 
     SchM_Exit_Gpt_GPT_EXCLUSIVE_AREA_0();
+}
+
+void Gpt_ProcessIsr(Gpt_HwTimerType HwTimer) {
+    TIM_TypeDef* const tim = Gpt_HwBase[HwTimer];
+
+    if ((tim->SR & TIM_SR_UIF) == 0U) {
+        return;
+    }
+
+    tim->SR = ~TIM_SR_UIF;
+    (void)tim->SR;
+
+    const Gpt_ChannelType channel = Gpt_HwToChannel[HwTimer];
+    if ((Gpt_ConfigPtr == NULL_PTR) || (channel == GPT_NO_CHANNEL)) {
+        return;
+    }
+
+    const Gpt_ChannelConfigType* const cfg = &Gpt_ConfigPtr->Channels[channel];
+    if (cfg->ChannelMode == GPT_CH_MODE_ONESHOT) {
+        Gpt_ChannelRt[channel].State = GPT_STATE_EXPIRED;
+    }
+
+    if ((Gpt_ChannelRt[channel].NotificationEnabled == TRUE) && (cfg->Notification != NULL_PTR)) {
+        cfg->Notification();
+    }
 }

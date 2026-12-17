@@ -20,6 +20,7 @@ add_library(services STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/System/EcuM/src/EcuM.c
     ${CMAKE_CURRENT_SOURCE_DIR}/System/EcuM/src/EcuM_Cbk.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Os/src/Os_Callouts.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Os/src/Os_Isr.c
     ${KERNEL_SRC}
     ${SERVICES_GENERATED_SOURCES}
 )

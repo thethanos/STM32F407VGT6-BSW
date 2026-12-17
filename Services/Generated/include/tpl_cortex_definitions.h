@@ -48,6 +48,8 @@
 /*
  * Interrupt numbers for interrupt sources used by ISR
  */
+#define TIM2_IRQ_Number                        28
+#define TIM3_IRQ_Number                        29
 
 /* TPL_CORTEX_DEFINITIONS_H */
 #endif

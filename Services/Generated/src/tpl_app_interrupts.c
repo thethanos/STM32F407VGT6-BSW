@@ -16,8 +16,50 @@
 #include "tpl_compiler.h"
 #include "tpl_cortex_definitions.h"
 #include "tpl_os_interrupt_kernel.h"
-#include "stm32f407xx.h"
+#include "cmsis_wrapper.h"
 
+
+#define OS_START_SEC_CODE
+#include "tpl_memmap.h"
+
+/*=============================================================================
+ * To disable the priority 5 interrupts, the corresponding ICER
+ * are set
+ */
+FUNC(void, OS_CODE) tpl_disable_priority_5_interrupts(void)
+{
+  NVIC->ICER[0] = 0x30000000;
+}
+
+/*=============================================================================
+ * To enable the priority 5 interrupts, the corresponding ISER
+ * are set
+ */
+FUNC(void, OS_CODE) tpl_enable_priority_5_interrupts(void)
+{
+  NVIC->ISER[0] = 0x30000000;
+}
+
+#define OS_STOP_SEC_CODE
+#include "tpl_memmap.h"
+
+/*=============================================================================
+ * Tables to access enable and disable functions according to the priority of
+ * the ISR
+ */
+#define OS_START_SEC_CONST_UNSPECIFIED
+#include "tpl_memmap.h"
+
+CONST(tpl_enable_disable_func, OS_CONST) tpl_enable_table[1] = {
+  tpl_enable_priority_5_interrupts
+};
+
+CONST(tpl_enable_disable_func, OS_CONST) tpl_disable_table[1] = {
+  tpl_disable_priority_5_interrupts
+};
+
+#define OS_STOP_SEC_CONST_UNSPECIFIED
+#include "tpl_memmap.h"
 
 #define OS_START_SEC_CODE
 #include "tpl_memmap.h"
@@ -28,6 +70,14 @@
  */
 FUNC(void, OS_CODE) tpl_init_it_priority(void)
 {
+  /*
+   * Init of ISR category 2 priorities
+   */
+
+  /* Init the priority of TIM2_IRQ */
+  NVIC_SetPriority(TIM2_IRQ_Number, OS_ISR_PRIO_UNSHIFTED);
+  /* Init the priority of TIM3_IRQ */
+  NVIC_SetPriority(TIM3_IRQ_Number, OS_ISR_PRIO_UNSHIFTED);
 }
 
 /*=============================================================================
@@ -36,6 +86,7 @@ FUNC(void, OS_CODE) tpl_init_it_priority(void)
  */
 FUNC(void, OS_CODE) tpl_disable_os_interrupts(void)
 {
+  NVIC->ICER[0] = 0x30000000;
 }
 
 /*=============================================================================
@@ -44,6 +95,7 @@ FUNC(void, OS_CODE) tpl_disable_os_interrupts(void)
  */
 FUNC(void, OS_CODE) tpl_enable_os_interrupts(void)
 {
+  NVIC->ISER[0] = 0x30000000;
 }
 
 

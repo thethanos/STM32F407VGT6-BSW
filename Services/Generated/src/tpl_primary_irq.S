@@ -70,7 +70,8 @@
  ******************************************************************************/
 .global tpl_primary_irq_handler_SysTick
 .type   tpl_primary_irq_handler_SysTick, %function
-.thumb_func
+
+/*---------------------------------------------------------------------------*/
 tpl_primary_irq_handler_SysTick:
 
     /*-----------------------------------------------------------------------*
@@ -129,8 +130,158 @@ tpl_primary_irq_handler_SysTick:
     ldr  r0,=tpl_kern
     ldr  r0,[r0,#TPL_KERN_OFFSET_S_RUNNING]
     bl   tpl_load_context_under_it
-.thumb_func
+
 tpl_SysTick_no_context_switch:
+
+    /*-------------------------------------------------------------------------
+     * 8 - pop LR that was saved at stage 1 into PC and return from the handler
+     */
+    pop  {pc}
+
+/*---------------------------------------------------------------------------*/
+
+/*=============================================================================
+ * IRQ Handler for IRQ Gpt_Tim2_Isr with source vector TIM2_IRQ
+ ******************************************************************************/
+.global tpl_primary_irq_handler_TIM2_IRQ
+.type   tpl_primary_irq_handler_TIM2_IRQ, %function
+
+/*---------------------------------------------------------------------------*/
+tpl_primary_irq_handler_TIM2_IRQ:
+
+    /*-----------------------------------------------------------------------*
+     * Once here the stack has been changed to the master stack.             *
+     * So SP is MSP, not PSP                                                 *
+     *-----------------------------------------------------------------------*/
+
+    /*-------------------------------------------------------------------------
+     * 1 - Save the LR on the stack
+     */
+    push {lr}
+
+    /*-------------------------------------------------------------------------
+     * 2 - Reset the tpl_kern variables
+     */
+    ldr  r0,=tpl_kern
+    movs r1,#NO_NEED_SWITCH_NOR_SCHEDULE
+    strb r1,[r0,#TPL_KERN_OFFSET_NEED_SWITCH]
+    strb r1,[r0,#TPL_KERN_OFFSET_NEED_SCHEDULE]
+
+    /*-------------------------------------------------------------------------
+     * 3 - Interrupt function call
+     */
+    bl   TIM2_IRQ_Handler
+
+    /*-------------------------------------------------------------------------
+     * 4 - Check the context switch condition in tpl_kern
+     */
+    ldr  r0,=tpl_kern
+    ldrb r1,[r0,#TPL_KERN_OFFSET_NEED_SWITCH]
+    cmp  r1,#NO_NEED_SWITCH
+    beq  tpl_TIM2_IRQ_no_context_switch
+
+    /*-------------------------------------------------------------------------
+     * 5 - Save context
+     *     Load in r0 the pointer to the static descriptor of the running task
+     *     r0 already points to tpl_kern (from stage 4)
+     */
+    ldr  r0,[r0,#TPL_KERN_OFFSET_S_RUNNING]
+    bl   tpl_save_context_under_it
+
+    /*-------------------------------------------------------------------------
+     * 6 - Call tpl_run_elected.
+     *     The argument is a boolean which is true if the process is
+     *     preempted. Here it is true because in an interrupt handler
+     *     a process is inevitably preempted
+     */
+    movs r0,#1
+    bl   tpl_run_elected
+
+    /*-------------------------------------------------------------------------
+     * 7 - Load context
+     *     Load in r0 the pointer to the context of the running task.
+     *     It has been changed by tpl_run_elected
+     */
+    ldr  r0,=tpl_kern
+    ldr  r0,[r0,#TPL_KERN_OFFSET_S_RUNNING]
+    bl   tpl_load_context_under_it
+
+tpl_TIM2_IRQ_no_context_switch:
+
+    /*-------------------------------------------------------------------------
+     * 8 - pop LR that was saved at stage 1 into PC and return from the handler
+     */
+    pop  {pc}
+
+/*---------------------------------------------------------------------------*/
+
+/*=============================================================================
+ * IRQ Handler for IRQ Gpt_Tim3_Isr with source vector TIM3_IRQ
+ ******************************************************************************/
+.global tpl_primary_irq_handler_TIM3_IRQ
+.type   tpl_primary_irq_handler_TIM3_IRQ, %function
+
+/*---------------------------------------------------------------------------*/
+tpl_primary_irq_handler_TIM3_IRQ:
+
+    /*-----------------------------------------------------------------------*
+     * Once here the stack has been changed to the master stack.             *
+     * So SP is MSP, not PSP                                                 *
+     *-----------------------------------------------------------------------*/
+
+    /*-------------------------------------------------------------------------
+     * 1 - Save the LR on the stack
+     */
+    push {lr}
+
+    /*-------------------------------------------------------------------------
+     * 2 - Reset the tpl_kern variables
+     */
+    ldr  r0,=tpl_kern
+    movs r1,#NO_NEED_SWITCH_NOR_SCHEDULE
+    strb r1,[r0,#TPL_KERN_OFFSET_NEED_SWITCH]
+    strb r1,[r0,#TPL_KERN_OFFSET_NEED_SCHEDULE]
+
+    /*-------------------------------------------------------------------------
+     * 3 - Interrupt function call
+     */
+    bl   TIM3_IRQ_Handler
+
+    /*-------------------------------------------------------------------------
+     * 4 - Check the context switch condition in tpl_kern
+     */
+    ldr  r0,=tpl_kern
+    ldrb r1,[r0,#TPL_KERN_OFFSET_NEED_SWITCH]
+    cmp  r1,#NO_NEED_SWITCH
+    beq  tpl_TIM3_IRQ_no_context_switch
+
+    /*-------------------------------------------------------------------------
+     * 5 - Save context
+     *     Load in r0 the pointer to the static descriptor of the running task
+     *     r0 already points to tpl_kern (from stage 4)
+     */
+    ldr  r0,[r0,#TPL_KERN_OFFSET_S_RUNNING]
+    bl   tpl_save_context_under_it
+
+    /*-------------------------------------------------------------------------
+     * 6 - Call tpl_run_elected.
+     *     The argument is a boolean which is true if the process is
+     *     preempted. Here it is true because in an interrupt handler
+     *     a process is inevitably preempted
+     */
+    movs r0,#1
+    bl   tpl_run_elected
+
+    /*-------------------------------------------------------------------------
+     * 7 - Load context
+     *     Load in r0 the pointer to the context of the running task.
+     *     It has been changed by tpl_run_elected
+     */
+    ldr  r0,=tpl_kern
+    ldr  r0,[r0,#TPL_KERN_OFFSET_S_RUNNING]
+    bl   tpl_load_context_under_it
+
+tpl_TIM3_IRQ_no_context_switch:
 
     /*-------------------------------------------------------------------------
      * 8 - pop LR that was saved at stage 1 into PC and return from the handler

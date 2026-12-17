@@ -82,6 +82,10 @@ CONST(TaskType, AUTOMATIC) OsTask_Bsw_5ms = OsTask_Bsw_5ms_id;
 #define OsTask_BswInit_id 2
 CONST(TaskType, AUTOMATIC) OsTask_BswInit = OsTask_BswInit_id;
 
+/* ISR Gpt_Tim2_Isr identifier */
+#define Gpt_Tim2_Isr_id 3
+/* ISR Gpt_Tim3_Isr identifier */
+#define Gpt_Tim3_Isr_id 4
 /*=============================================================================
  * Declaration of Alarm IDs
  */
@@ -597,6 +601,226 @@ VAR(tpl_proc, OS_VAR) OsTask_BswInit_task_desc = {
 #include "tpl_memmap.h"
 
 
+/*=============================================================================
+ * Definition and initialization of ISR2 related defines and structures
+ */
+/*-----------------------------------------------------------------------------
+ * ISR Gpt_Tim2_Isr descriptor
+ */
+#define APP_ISR_Gpt_Tim2_Isr_START_SEC_CODE
+#include "tpl_memmap.h"
+/*
+ * ISR Gpt_Tim2_Isr function prototype
+ */
+FUNC(void, OS_APPL_CODE) Gpt_Tim2_Isr_function(void);
+#define APP_ISR_Gpt_Tim2_Isr_STOP_SEC_CODE
+#include "tpl_memmap.h"
+
+/*-----------------------------------------------------------------------------
+ * Target specific structures of isr Gpt_Tim2_Isr
+ */
+/*
+ * ISR Gpt_Tim2_Isr stack
+ */
+#define APP_ISR_Gpt_Tim2_Isr_START_SEC_STACK
+#include "tpl_memmap.h"
+VAR(tpl_stack_word, OS_APPL_DATA) Gpt_Tim2_Isr_stack_zone[256/sizeof(tpl_stack_word)];
+#define APP_ISR_Gpt_Tim2_Isr_STOP_SEC_STACK
+#include "tpl_memmap.h"
+
+#define Gpt_Tim2_Isr_STACK {Gpt_Tim2_Isr_stack_zone, 256}
+
+/*
+ * ISR Gpt_Tim2_Isr context
+ */
+#define OS_START_SEC_VAR_NOINIT_32BIT
+#include "tpl_memmap.h"
+VAR(arm_core_context, OS_VAR) Gpt_Tim2_Isr_int_context;
+
+#define Gpt_Tim2_Isr_CONTEXT &Gpt_Tim2_Isr_int_context
+
+#define OS_STOP_SEC_VAR_NOINIT_32BIT
+#include "tpl_memmap.h"
+
+
+/*
+  No timing protection
+ */
+
+#if WITH_AUTOSAR_TIMING_PROTECTION == YES
+#define OS_START_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+
+#define OS_STOP_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+#endif
+
+#define OS_START_SEC_CONST_UNSPECIFIED
+#include "tpl_memmap.h"
+
+
+/*
+ * Static descriptor of ISR Gpt_Tim2_Isr
+ */
+CONST(tpl_proc_static, OS_CONST) Gpt_Tim2_Isr_isr_stat_desc = {
+  /* context                  */  Gpt_Tim2_Isr_CONTEXT,
+  /* stack                    */  Gpt_Tim2_Isr_STACK,
+  /* entry point (function)   */  Gpt_Tim2_Isr_function,
+  /* internal ressource       */  NULL,
+  /* ISR id                   */  Gpt_Tim2_Isr_id,
+#if WITH_OSAPPLICATION == YES
+  /* OS application id        */  
+#endif
+
+  /* ISR base priority       */  5,
+  /* ISR activation count     */  1,
+  /* ISR type                */  IS_ROUTINE,
+#if WITH_AUTOSAR_TIMING_PROTECTION == YES
+
+  /* execution budget */        0,
+  /* timeframe        */        0,
+  /* pointer to the timing
+     protection descriptor    */ NULL
+
+#endif
+};
+
+CONST(tpl_isr_static, OS_CONST) Gpt_Tim2_Isr_isr_helper = {
+  /* helper */ NULL,
+  /* next */   NULL,
+  /* id */     Gpt_Tim2_Isr_id
+};
+
+#define OS_STOP_SEC_CONST_UNSPECIFIED
+#include "tpl_memmap.h"
+
+
+#define OS_START_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+/*
+ * Dynamic descriptor of ISR Gpt_Tim2_Isr
+ */
+VAR(tpl_proc, OS_VAR) Gpt_Tim2_Isr_isr_desc = {
+  /* resources                      */  NULL,
+#if WITH_OSAPPLICATION == YES
+  /* if > 0 the process is trusted  */  0,    
+#endif /* WITH_OSAPPLICATION */
+  /* activate count                 */  0,
+  /* ISR priority                   */  5,
+  /* ISR state                      */  SUSPENDED
+};
+#define OS_STOP_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+
+/*-----------------------------------------------------------------------------
+ * ISR Gpt_Tim3_Isr descriptor
+ */
+#define APP_ISR_Gpt_Tim3_Isr_START_SEC_CODE
+#include "tpl_memmap.h"
+/*
+ * ISR Gpt_Tim3_Isr function prototype
+ */
+FUNC(void, OS_APPL_CODE) Gpt_Tim3_Isr_function(void);
+#define APP_ISR_Gpt_Tim3_Isr_STOP_SEC_CODE
+#include "tpl_memmap.h"
+
+/*-----------------------------------------------------------------------------
+ * Target specific structures of isr Gpt_Tim3_Isr
+ */
+/*
+ * ISR Gpt_Tim3_Isr stack
+ */
+#define APP_ISR_Gpt_Tim3_Isr_START_SEC_STACK
+#include "tpl_memmap.h"
+VAR(tpl_stack_word, OS_APPL_DATA) Gpt_Tim3_Isr_stack_zone[256/sizeof(tpl_stack_word)];
+#define APP_ISR_Gpt_Tim3_Isr_STOP_SEC_STACK
+#include "tpl_memmap.h"
+
+#define Gpt_Tim3_Isr_STACK {Gpt_Tim3_Isr_stack_zone, 256}
+
+/*
+ * ISR Gpt_Tim3_Isr context
+ */
+#define OS_START_SEC_VAR_NOINIT_32BIT
+#include "tpl_memmap.h"
+VAR(arm_core_context, OS_VAR) Gpt_Tim3_Isr_int_context;
+
+#define Gpt_Tim3_Isr_CONTEXT &Gpt_Tim3_Isr_int_context
+
+#define OS_STOP_SEC_VAR_NOINIT_32BIT
+#include "tpl_memmap.h"
+
+
+/*
+  No timing protection
+ */
+
+#if WITH_AUTOSAR_TIMING_PROTECTION == YES
+#define OS_START_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+
+#define OS_STOP_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+#endif
+
+#define OS_START_SEC_CONST_UNSPECIFIED
+#include "tpl_memmap.h"
+
+
+/*
+ * Static descriptor of ISR Gpt_Tim3_Isr
+ */
+CONST(tpl_proc_static, OS_CONST) Gpt_Tim3_Isr_isr_stat_desc = {
+  /* context                  */  Gpt_Tim3_Isr_CONTEXT,
+  /* stack                    */  Gpt_Tim3_Isr_STACK,
+  /* entry point (function)   */  Gpt_Tim3_Isr_function,
+  /* internal ressource       */  NULL,
+  /* ISR id                   */  Gpt_Tim3_Isr_id,
+#if WITH_OSAPPLICATION == YES
+  /* OS application id        */  
+#endif
+
+  /* ISR base priority       */  5,
+  /* ISR activation count     */  1,
+  /* ISR type                */  IS_ROUTINE,
+#if WITH_AUTOSAR_TIMING_PROTECTION == YES
+
+  /* execution budget */        0,
+  /* timeframe        */        0,
+  /* pointer to the timing
+     protection descriptor    */ NULL
+
+#endif
+};
+
+CONST(tpl_isr_static, OS_CONST) Gpt_Tim3_Isr_isr_helper = {
+  /* helper */ NULL,
+  /* next */   NULL,
+  /* id */     Gpt_Tim3_Isr_id
+};
+
+#define OS_STOP_SEC_CONST_UNSPECIFIED
+#include "tpl_memmap.h"
+
+
+#define OS_START_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+/*
+ * Dynamic descriptor of ISR Gpt_Tim3_Isr
+ */
+VAR(tpl_proc, OS_VAR) Gpt_Tim3_Isr_isr_desc = {
+  /* resources                      */  NULL,
+#if WITH_OSAPPLICATION == YES
+  /* if > 0 the process is trusted  */  0,    
+#endif /* WITH_OSAPPLICATION */
+  /* activate count                 */  0,
+  /* ISR priority                   */  5,
+  /* ISR state                      */  SUSPENDED
+};
+#define OS_STOP_SEC_VAR_UNSPECIFIED
+#include "tpl_memmap.h"
+
+
 #define OS_START_SEC_CODE
 #include "tpl_memmap.h"
 
@@ -607,6 +831,42 @@ FUNC(void, OS_CODE) SysTick_Handler(void)
   /* ISR2s */
   /* COUNTERs */
   tpl_tick_SysTick();
+  /* ACK */
+
+}
+
+FUNC(void, OS_CODE) TIM2_IRQ_Handler(void)
+{
+  /* ISR1s */
+
+  /* ISR2s */
+  GET_CURRENT_CORE_ID(core_id)
+
+#if WITH_STACK_MONITORING == YES
+  GET_TPL_KERN_FOR_CORE_ID(core_id, kern)
+  tpl_check_stack((tpl_proc_id)TPL_KERN_REF(kern).running_id);
+#endif /* WITH_AUTOSAR_STACK_MONITORING */
+
+  tpl_fast_central_interrupt_handler(Gpt_Tim2_Isr_id);
+  /* COUNTERs */
+  /* ACK */
+
+}
+
+FUNC(void, OS_CODE) TIM3_IRQ_Handler(void)
+{
+  /* ISR1s */
+
+  /* ISR2s */
+  GET_CURRENT_CORE_ID(core_id)
+
+#if WITH_STACK_MONITORING == YES
+  GET_TPL_KERN_FOR_CORE_ID(core_id, kern)
+  tpl_check_stack((tpl_proc_id)TPL_KERN_REF(kern).running_id);
+#endif /* WITH_AUTOSAR_STACK_MONITORING */
+
+  tpl_fast_central_interrupt_handler(Gpt_Tim3_Isr_id);
+  /* COUNTERs */
   /* ACK */
 
 }
@@ -624,6 +884,8 @@ tpl_stat_proc_table[TASK_COUNT+ISR_COUNT+1] = {
   &OsTask_App_10ms_task_stat_desc,
   &OsTask_Bsw_5ms_task_stat_desc,
   &OsTask_BswInit_task_stat_desc,
+  &Gpt_Tim2_Isr_isr_stat_desc,
+  &Gpt_Tim3_Isr_isr_stat_desc,
   &IDLE_TASK_task_stat_desc
 };
 
@@ -632,7 +894,15 @@ tpl_dyn_proc_table[TASK_COUNT+ISR_COUNT+1] = {
   &OsTask_App_10ms_task_desc,
   &OsTask_Bsw_5ms_task_desc,
   &OsTask_BswInit_task_desc,
+  &Gpt_Tim2_Isr_isr_desc,
+  &Gpt_Tim3_Isr_isr_desc,
   &IDLE_TASK_task_desc
+};
+
+CONSTP2CONST(tpl_isr_static, AUTOMATIC, OS_APPL_DATA)
+tpl_isr_stat_table[ISR_COUNT] = {
+  &Gpt_Tim2_Isr_isr_helper,
+  &Gpt_Tim3_Isr_isr_helper
 };
 
 #define OS_STOP_SEC_CONST_UNSPECIFIED
@@ -774,8 +1044,9 @@ CONSTP2VAR(tpl_time_obj, AUTOMATIC, OS_APPL_DATA)
 #define OS_START_SEC_VAR_UNSPECIFIED
 #include "tpl_memmap.h"
 
-VAR(tpl_heap_entry, OS_VAR) tpl_ready_list[5];
-VAR(tpl_rank_count, OS_VAR) tpl_tail_for_prio[5] = {
+VAR(tpl_heap_entry, OS_VAR) tpl_ready_list[7];
+VAR(tpl_rank_count, OS_VAR) tpl_tail_for_prio[6] = {
+  0,
   0,
   0,
   0,
@@ -820,6 +1091,8 @@ CONSTP2CONST(char, AUTOMATIC, OS_APPL_DATA) proc_name_table[TASK_COUNT + ISR_COU
   "OsTask_App_10ms",
   "OsTask_Bsw_5ms",
   "OsTask_BswInit",
+  "Gpt_Tim2_Isr",
+  "Gpt_Tim3_Isr",
   "*idle*"
 };
 #define API_STOP_SEC_CONST_UNSPECIFIED

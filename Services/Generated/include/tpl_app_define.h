@@ -90,9 +90,9 @@
  *   right with the rank set to 0;
  * - RANK_MASK is the mask to get only the rank.
  */
-#define PRIORITY_SHIFT                   1
-#define PRIORITY_MASK                    14
-#define RANK_MASK                        1
+#define PRIORITY_SHIFT                   2
+#define PRIORITY_MASK                    28
+#define RANK_MASK                        3
 
 /*=============================================================================
  * Number of objects used by the application
@@ -103,7 +103,7 @@
 /*-----------------------------------------------------------------------------
  * Number of priority levels
  */
-#define PRIO_LEVEL_COUNT       4
+#define PRIO_LEVEL_COUNT       5
 
 /*-----------------------------------------------------------------------------
  * Number of tasks
@@ -123,7 +123,7 @@
 /*-----------------------------------------------------------------------------
  * Number of ISR2
  */
-#define ISR_COUNT              0
+#define ISR_COUNT              2
 
 /*-----------------------------------------------------------------------------
  * Number of alarms
@@ -182,6 +182,10 @@
 #define IOC_QUEUED_COUNT 0
 #define IOC_UNQUEUED_COUNT 0
 
+/*-----------------------------------------------------------------------------
+ * Lowest priority of ISR2
+ */
+#define ISR2_LOWEST_PRIO 5
 
 /*-----------------------------------------------------------------------------
  * Priority of RES_SCHEDULER
